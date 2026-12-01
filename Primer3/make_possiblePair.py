@@ -99,11 +99,11 @@ def pair():
                 if rseq in lseq:
                     if not rdir in ldir:
                         if ldir == 'p':
-                            dist = rre - ls + 1
+                            dist = rs - ls + 1
                             if -max_distance < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
                         else:
-                            dist = le - rs + 1
+                            dist = ls - rs + 1
                             if -max_distance < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
 
