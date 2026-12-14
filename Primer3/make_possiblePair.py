@@ -108,16 +108,6 @@ def pair():
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
 
 
-def make_pair(left_seq, right_seq):
-    ldir = 'p' if '-' in left_seq else 'm'
-    rdir = 'p' if '-' in right_seq else 'm'
-    
-    if ldir != rdir and (ldir == 'p'):
-        dist = abs(int(left_seq[3]) - int(right_seq[3]))
-        return f"Pair:{left_seq[1]}_{left_seq[2]}_{right_seq[1]}_{right_seq[2]}, Distance={dist}"
-    else:
-        return "No Pair"
-
 pairs = []
 bef=None
 left = []
@@ -157,8 +147,3 @@ for parts in processed_lines:
             right.append(pos)
     bef = id
 pair()
-# result = make_pair(line_left, line_right)
-
-# print(result)
-
-
