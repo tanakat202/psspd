@@ -100,11 +100,11 @@ def pair():
                     if not rdir in ldir:
                         if ldir == 'p':
                             dist = rs - ls + 1
-                            if -max_distance < dist < max_distance:
+                            if 0 < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
                         else:
                             dist = ls - rs + 1
-                            if -max_distance < dist < max_distance:
+                            if 0 < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
 
 
