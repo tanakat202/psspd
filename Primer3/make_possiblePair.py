@@ -96,8 +96,8 @@ def pair():
                         rdir = 'p'
                     else:
                         rdir = 'm'
-                if rseq in lseq:
-                    if not rdir in ldir:
+                if rseq == lseq:
+                    if rdir != ldir:
                         if ldir == 'p':
                             dist = rs - ls + 1
                             if 0 < dist < max_distance:
@@ -120,7 +120,7 @@ for parts in processed_lines:
         id = f"{parts[0]}_{match.group(2)}"
     pos = f"{parts[2]}_{parts[3]}_{parts[4]}"
     # print(f"{id}\t{pos}")
-    if bef and (id in bef):
+    if bef and (id == bef):
         if 'LEFT' in line:
             # print(f"1 then {bef}\t{id} {pos}")
             left.append(pos)
