@@ -22,12 +22,12 @@ psspd config.yaml
 ```
 
 If `cp` cannot find the bundled `config_sample.yaml`, you can download it
-instead. Replace `1.1.1` with the installed version shown by
+instead. Replace `1.1.2` with the installed version shown by
 `conda list psspd`:
 
 ```sh
 curl -fsSL \
-  https://raw.githubusercontent.com/tanakat202/psspd/1.1.1/config_sample.yaml \
+  https://raw.githubusercontent.com/tanakat202/psspd/1.1.2/config_sample.yaml \
   -o config.yaml
 ```
 

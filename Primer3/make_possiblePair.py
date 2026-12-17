@@ -96,27 +96,17 @@ def pair():
                         rdir = 'p'
                     else:
                         rdir = 'm'
-                if rseq in lseq:
-                    if not rdir in ldir:
+                if rseq == lseq:
+                    if rdir != ldir:
                         if ldir == 'p':
-                            dist = rre - ls + 1
-                            if -max_distance < dist < max_distance:
+                            dist = rs - ls + 1
+                            if 0 < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
                         else:
-                            dist = le - rs + 1
-                            if -max_distance < dist < max_distance:
+                            dist = ls - rs + 1
+                            if 0 < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
 
-
-def make_pair(left_seq, right_seq):
-    ldir = 'p' if '-' in left_seq else 'm'
-    rdir = 'p' if '-' in right_seq else 'm'
-    
-    if ldir != rdir and (ldir == 'p'):
-        dist = abs(int(left_seq[3]) - int(right_seq[3]))
-        return f"Pair:{left_seq[1]}_{left_seq[2]}_{right_seq[1]}_{right_seq[2]}, Distance={dist}"
-    else:
-        return "No Pair"
 
 pairs = []
 bef=None
@@ -130,7 +120,7 @@ for parts in processed_lines:
         id = f"{parts[0]}_{match.group(2)}"
     pos = f"{parts[2]}_{parts[3]}_{parts[4]}"
     # print(f"{id}\t{pos}")
-    if bef and (id in bef):
+    if bef and (id == bef):
         if 'LEFT' in line:
             # print(f"1 then {bef}\t{id} {pos}")
             left.append(pos)
@@ -157,8 +147,3 @@ for parts in processed_lines:
             right.append(pos)
     bef = id
 pair()
-# result = make_pair(line_left, line_right)
-
-# print(result)
-
-
