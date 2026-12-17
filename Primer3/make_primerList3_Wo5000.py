@@ -71,7 +71,10 @@ for line in INN:
         ID = m.group(1)
         if seq_id in OUTPUT2:
             a=0
-        if seq_id in SUDE and SUDE[seq_id]==1:
+        if seq_id in hit_dict:
+            # The pair also gives a product in another strain: not specific.
+            a=0
+        elif seq_id in SUDE and SUDE[seq_id]==1:
             a=1
             OUTPUT2[seq_id] = seq_id
         else:
