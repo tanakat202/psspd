@@ -169,8 +169,16 @@ blastn_short:
 # Usage: cd Primer3 && python3 run_extract_hit_regions.py ../config.yaml
 # targets (all species) are derived from the species list.
 extract_hit_regions:
-  # Maximum allowed distance (bp) between primer pairs (default: 5000)
+  # A forward/reverse hit pair on the same sequence counts as a PCR product
+  # when min_distance < product length (bp) < max_distance. Both bounds are
+  # exclusive and apply to the target and the other species alike.
+  # Maximum product length (bp) (default: 5000)
   max_distance: 5000
+  # Minimum product length (bp) (default: 0, i.e. every inward-facing pair).
+  # Pairs with a product of min_distance bp or shorter are not counted,
+  # including the primer's own product on the target, so keep it below
+  # the lower end of product_size_range.
+  min_distance: 0
 
 # Primer list creation settings
 # Usage: cd Primer3 && python3 run_make_primer_list.py ../config.yaml

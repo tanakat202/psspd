@@ -109,8 +109,21 @@ def run_extract_hit_regions(config: dict) -> None:
         hit_config.get('pair_script', 'make_possiblePair.py')
     )
 
-    # Maximum allowed distance (bp) between primer pairs (default: 5000)
+    # Allowed product length (bp) of a primer pair:
+    # min_distance < length < max_distance (defaults: 0 and 5000)
     max_distance = hit_config.get('max_distance', 5000)
+    min_distance = hit_config.get('min_distance', 0)
+    if min_distance is None:
+        min_distance = 0
+    if (not isinstance(min_distance, int) or isinstance(min_distance, bool)
+            or min_distance < 0):
+        print("Error: extract_hit_regions.min_distance must be an integer >= 0: "
+              f"{min_distance!r}", file=sys.stderr)
+        sys.exit(1)
+    if isinstance(max_distance, int) and min_distance >= max_distance:
+        print(f"Error: extract_hit_regions.min_distance ({min_distance}) must be "
+              f"smaller than max_distance ({max_distance})", file=sys.stderr)
+        sys.exit(1)
 
     # Species to process (all species) are derived from the species list.
     try:
@@ -136,6 +149,7 @@ def run_extract_hit_regions(config: dict) -> None:
     print(f"extract_hit_regions script: {extract_script}")
     print(f"make_possiblePair script: {pair_script}")
     print(f"Targets: {len(targets)} species")
+    print(f"Product length: {min_distance} < length < {max_distance}")
     print()
 
     for target in targets:
@@ -160,7 +174,8 @@ def run_extract_hit_regions(config: dict) -> None:
 
         # Run make_possiblePair.py
         print(f"  2. Running make_possiblePair.py")
-        run_python_script(python_exec, pair_script, prefix, str(max_distance))
+        run_python_script(python_exec, pair_script, prefix, str(max_distance),
+                          str(min_distance))
         print(f"     Output: {prefix}_possiblePair.tab")
 
         print()

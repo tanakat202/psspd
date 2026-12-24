@@ -1,15 +1,19 @@
 import sys
 import re
 
-if len(sys.argv) not in (2, 3):
-    print("Usage: python make_possiblePair.py <input_file> [max_distance]")
+if len(sys.argv) not in (2, 3, 4):
+    print("Usage: python make_possiblePair.py <input_file>"
+          " [max_distance [min_distance]]")
     sys.exit(1)
 input_file = sys.argv[1]+".out.tab"
 output_file = sys.argv[1]+"_possiblePair.tab"
 
-# Maximum allowed distance (bp) between primer pairs.
-# Passed as the optional second argument (from config); defaults to 5000.
-max_distance = int(sys.argv[2]) if len(sys.argv) == 3 else 5000
+# Allowed product length (bp) of a primer pair:
+#   min_distance < dist < max_distance
+# Passed as the optional second and third arguments (from config);
+# max_distance defaults to 5000 and min_distance to 0 (any inward-facing pair).
+max_distance = int(sys.argv[2]) if len(sys.argv) >= 3 else 5000
+min_distance = int(sys.argv[3]) if len(sys.argv) >= 4 else 0
 
 
 def split_data(line):
@@ -100,11 +104,11 @@ def pair():
                     if rdir != ldir:
                         if ldir == 'p':
                             dist = rs - ls + 1
-                            if 0 < dist < max_distance:
+                            if min_distance < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
                         else:
                             dist = ls - rs + 1
-                            if 0 < dist < max_distance:
+                            if min_distance < dist < max_distance:
                                 out_file.write(f"{bef}\t{lseq}\t{ls}\t{le}\t{ldir}\t{rs}\t{rre}\t{rdir}\t{dist}\n")
 
 

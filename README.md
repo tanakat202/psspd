@@ -65,6 +65,13 @@ files, output files and so on. External tools are looked up on `PATH`; the
 Bioconda package installs them into the same environment. To use a specific
 executable, set its path in the `executables:` section of `config.yaml`.
 
+A forward/reverse primer hit pair counts as a PCR product when
+`min_distance` < product length < `max_distance` (both in bp, set in the
+`extract_hit_regions:` section; defaults 0 and 5000). A primer pair is kept
+only if it gives exactly one product in the target and none in the other
+species. Set `min_distance` below the lower end of `product_size_range`, or
+the primer's own product is not counted either.
+
 ## Input data
 
 Run psspd in a work directory of your choice (`~/analysis` in the Quick start)
