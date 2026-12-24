@@ -22,12 +22,12 @@ psspd config.yaml
 ```
 
 If `cp` cannot find the bundled `config_sample.yaml`, you can download it
-instead. Replace `1.1.1` with the installed version shown by
+instead. Replace `1.1.2` with the installed version shown by
 `conda list psspd`:
 
 ```sh
 curl -fsSL \
-  https://raw.githubusercontent.com/tanakat202/psspd/1.1.1/config_sample.yaml \
+  https://raw.githubusercontent.com/tanakat202/psspd/1.1.2/config_sample.yaml \
   -o config.yaml
 ```
 
@@ -64,6 +64,15 @@ You need to customize the configuration file `config.yaml` to define input
 files, output files and so on. External tools are looked up on `PATH`; the
 Bioconda package installs them into the same environment. To use a specific
 executable, set its path in the `executables:` section of `config.yaml`.
+
+A forward/reverse primer hit pair counts as a PCR product when
+`min_distance` < product length < `max_distance` (both in bp, set in the
+`extract_hit_regions:` section; defaults 0 and 5000). A primer pair is kept
+only if it gives exactly one product in the target and none in the other
+species. Set `min_distance` below the lower end of `product_size_range` minus
+the primer length, or the primer's own product may not be counted either.
+psspd stops with an error before the first step if `min_distance` is not
+smaller than the lower end of `product_size_range`.
 
 ## Input data
 
