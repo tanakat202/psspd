@@ -177,7 +177,9 @@ extract_hit_regions:
   # Minimum product length (bp) (default: 0, i.e. every inward-facing pair).
   # Pairs with a product of min_distance bp or shorter are not counted,
   # including the primer's own product on the target, so keep it below
-  # the lower end of product_size_range.
+  # the lower end of product_size_range minus the primer length.
+  # psspd stops with an error before step 0 if min_distance is not smaller
+  # than the lower end of make_primer3_input.product_size_range.
   min_distance: 0
 
 # Primer list creation settings

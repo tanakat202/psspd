@@ -21,6 +21,8 @@ import yaml
 
 # Make the repository-root shared module importable regardless of CWD.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import check_product_length  # bundled next to this script
+
 import species_config
 
 # Directory this script is installed in. The helper scripts it launches are
@@ -110,20 +112,14 @@ def run_extract_hit_regions(config: dict) -> None:
     )
 
     # Allowed product length (bp) of a primer pair:
-    # min_distance < length < max_distance (defaults: 0 and 5000)
-    max_distance = hit_config.get('max_distance', 5000)
-    min_distance = hit_config.get('min_distance', 0)
-    if min_distance is None:
-        min_distance = 0
-    if (not isinstance(min_distance, int) or isinstance(min_distance, bool)
-            or min_distance < 0):
-        print("Error: extract_hit_regions.min_distance must be an integer >= 0: "
-              f"{min_distance!r}", file=sys.stderr)
+    # min_distance < length < max_distance (defaults: 0 and 5000).
+    # psspd checks these before step 0; check again when run on its own.
+    errors, _ = check_product_length.check_config(config)
+    for message in errors:
+        print(f"Error: {message}", file=sys.stderr)
+    if errors:
         sys.exit(1)
-    if isinstance(max_distance, int) and min_distance >= max_distance:
-        print(f"Error: extract_hit_regions.min_distance ({min_distance}) must be "
-              f"smaller than max_distance ({max_distance})", file=sys.stderr)
-        sys.exit(1)
+    min_distance, max_distance = check_product_length.product_length_bounds(config)
 
     # Species to process (all species) are derived from the species list.
     try:

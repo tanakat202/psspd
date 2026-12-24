@@ -384,6 +384,7 @@ REQUIRED_SCRIPTS=(
     "Primer3/build_blastn_db.py"
     "Primer3/run_blastn_short.py"
     "Primer3/run_extract_hit_regions.py"
+    "Primer3/check_product_length.py"
     "Primer3/run_make_primer_list.py"
     "Primer3/add_original_id.py"
 )
@@ -482,6 +483,17 @@ if [ ${#MISSING_EXECUTABLES[@]} -ne 0 ]; then
 fi
 
 echo "All external tools have been verified"
+
+#-----------------------------------------------------------
+# Check config values that would otherwise fail only in a late step
+# (extract_hit_regions.min_distance against product_size_range)
+#-----------------------------------------------------------
+if ! python3 "$BASE_DIR/Primer3/check_product_length.py" "$CONFIG_PATH"; then
+    echo "Error: Please fix the settings above in $CONFIG_FILE" >&2
+    exit 1
+fi
+
+echo "Config settings have been verified"
 
 #-----------------------------------------------------------
 # Exit here if in --check-only mode

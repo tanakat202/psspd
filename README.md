@@ -69,8 +69,10 @@ A forward/reverse primer hit pair counts as a PCR product when
 `min_distance` < product length < `max_distance` (both in bp, set in the
 `extract_hit_regions:` section; defaults 0 and 5000). A primer pair is kept
 only if it gives exactly one product in the target and none in the other
-species. Set `min_distance` below the lower end of `product_size_range`, or
-the primer's own product is not counted either.
+species. Set `min_distance` below the lower end of `product_size_range` minus
+the primer length, or the primer's own product may not be counted either.
+psspd stops with an error before the first step if `min_distance` is not
+smaller than the lower end of `product_size_range`.
 
 ## Input data
 
